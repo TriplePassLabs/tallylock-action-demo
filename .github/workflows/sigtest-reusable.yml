@@ -1,0 +1,35 @@
+name: Signed label test, reusable workflow
+
+# Throwaway workflow for TallyLock 0.2 step 5, build step 3: a reusable workflow in this repository,
+# called at a branch ref from a tag push, signs a staging label (vector reusable-workflow-branch-ref).
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out the caller's commit with its parent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the branch build and sigstore 4.6.0
+        run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/python -m pip install --disable-pip-version-check -q sigtest/tallylock-0.2.0b2-py3-none-any.whl 'sigstore==4.6.0'
+      - name: Make receipt files at this commit and at its parent
+        run: bash sigtest/make_receipts.sh
+      - name: Staging recording with the test-only script
+        run: /tmp/v/bin/python sigtest/make_label_vectors.py --record out/staging --receipts receipts --mode reusable
+      - name: Keep the recording
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: recordings-reusable-${{ github.run_id }}
+          path: out
