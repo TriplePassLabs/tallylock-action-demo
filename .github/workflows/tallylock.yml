@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - uses: TriplePassLabs/tallylock-action@ccce10c7df1451a6a77dea8fd262ed7f8a6034b8 # v2.1.0
+      - uses: TriplePassLabs/tallylock-action@0759a9ef032802ec9f4cc1511ea55bb8cf11aabe # v2.1.2
         with:
           lock: evals/lock.json
           command: '["python", "evals/run_eval.py"]'
@@ -42,7 +42,7 @@ jobs:
       actions: read
       pull-requests: write
     steps:
-      - uses: TriplePassLabs/tallylock-action/comment@ccce10c7df1451a6a77dea8fd262ed7f8a6034b8 # v2.1.0
+      - uses: TriplePassLabs/tallylock-action/comment@0759a9ef032802ec9f4cc1511ea55bb8cf11aabe # v2.1.2
         with:
           lock: evals/lock.json
           baseline: branch
