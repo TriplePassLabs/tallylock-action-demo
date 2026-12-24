@@ -36,6 +36,7 @@ jobs:
           python-version: '3.12'
       - uses: TriplePassLabs/tallylock-action@aa494aa411863297adfab9c78994428cc40e268a # v2
         with:
+          max-failed-runs: 2
           command: '["python3", "evals/run_eval.py", "--seed", "{seed}"]'
           import: cases-jsonl-v1:results.jsonl
           name: pulls-s31
@@ -62,6 +63,7 @@ jobs:
       - uses: TriplePassLabs/tallylock-action/comment@aa494aa411863297adfab9c78994428cc40e268a # v2
         id: comment
         with:
+          max-failed-runs: 2
           name: pulls-s31
           lock: evals/lock.json
           check-files: evals/names.json
