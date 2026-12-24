@@ -76,3 +76,4 @@ The workflows name the gates and the ledger store branch literally. Repository v
 
 Apache-2.0. See [LICENSE](LICENSE).
 A base branch whose baseline is deleted (T-P14).
+The next commit of the base branch (T-P14).
