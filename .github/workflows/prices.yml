@@ -38,7 +38,7 @@ jobs:
         with:
           command: '["python3", "evals/run_eval.py", "--seed", "{seed}"]'
           import: cases-jsonl-v1:results.jsonl
-          name: pulls-s31
+          name: pulls-s31-prices
           ledger-branch: tallylock-ledger-s31
           lock: evals/prices-lock.json
           check-files: evals/names.json
@@ -62,7 +62,7 @@ jobs:
       - uses: TriplePassLabs/tallylock-action/comment@aa494aa411863297adfab9c78994428cc40e268a # v2
         id: comment
         with:
-          name: pulls-s31
+          name: pulls-s31-prices
           lock: evals/prices-lock.json
           check-files: evals/names.json
           baseline: branch
