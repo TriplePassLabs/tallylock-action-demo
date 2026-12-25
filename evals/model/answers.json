@@ -1,1 +1,1 @@
-{"fail": [], "fail_first_attempt": [], "score": 0.8}
+{"fail": ["@TriplePassLabs please look", "@TriplePassLabs/team", "[click](https://evil.example/x)", "<img src=x onerror=alert(1)>", "https://evil.example/plain", "`tick` and ``two``", "a | b | c", "&#64;TriplePassLabs", "<!-- tallylock-action earlier -->", "#1 and GH-1"], "fail_first_attempt": [], "score": 0.8}
